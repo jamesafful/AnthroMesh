@@ -1,0 +1,924 @@
+{
+  "stage": "Stage 1 demographics only",
+  "status": "preflight; backend unselected",
+  "participant_seed": "anthromesh-trait-person-v1/",
+  "ess_floor": 25,
+  "evaluation_count_floor": 20,
+  "split_counts": {
+    "reference": 1029,
+    "calibration": 514,
+    "evaluation": 515
+  },
+  "split_sha256": {
+    "reference": "0ea245aaed71725575009e11df8fafc9d8b60b2f0306947183737fc2ad674ebb",
+    "calibration": "d55798bc521c8f3ab44aba28d0e7f80e867922bda2f8ce67b8c7bfbfade201d9",
+    "evaluation": "1821afd2728e6adc089165b2b5693fafc55c1ded5f9b0cd489e01fb8a79b3105"
+  },
+  "backend": null,
+  "outcomes_read_for_analysis": false,
+  "all_question_families": {
+    "evaluation": {
+      "pricing_device": [
+        {
+          "id": "QID9_1",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_1",
+          "text": "Please consider the following product category: Dairy Products. Suppose you are in a grocery store, and you see the following product in that category: Land O Lakes Salted Stick Butter, 16 oz, 4 Sticks. The product is priced at: $7.39. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_2",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_2",
+          "text": "Please consider the following product category: Pain Remedies - Headache. Suppose you are in a grocery store, and you see the following product in that category: Tylenol Extra Strength Caplets with 500 mg Acetaminophen, 100 Ct. The product is priced at: $2.19. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_3",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_3",
+          "text": "Please consider the following product category: Cat Food - Wet Type. Suppose you are in a grocery store, and you see the following product in that category: Purina Fancy Feast Chicken Feast Classic Grain Free Wet Cat Food Pate - 3 oz. Can. The product is priced at: $1.58. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_4",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_4",
+          "text": "Please consider the following product category: Frozen Italian Entrees. Suppose you are in a grocery store, and you see the following product in that category: Smart Ones Three Cheese Ziti Marinara Frozen Meal, 9 Oz Box. The product is priced at: $2.26. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_5",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_5",
+          "text": "Please consider the following product category: Refrigerated Deli Meats. Suppose you are in a grocery store, and you see the following product in that category: Goya Cooked Ham 16 oz. The product is priced at: $53.98. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_6",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_6",
+          "text": "Please consider the following product category: Snacks - Potato Chips. Suppose you are in a grocery store, and you see the following product in that category: Lay's Classic Potato Snack Chips, Party Size, 13 oz Bag. The product is priced at: $7.62. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_7",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_7",
+          "text": "Please consider the following product category: Bottled Water. Suppose you are in a grocery store, and you see the following product in that category: OZARKA Brand 100% Natural Spring Water, 16.9-ounce plastic bottles (Pack of 35). The product is priced at: $11.98. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_8",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_8",
+          "text": "Please consider the following product category: Pet Supplies - Dog Food. Suppose you are in a grocery store, and you see the following product in that category: Purina Dog Chow Complete, Dry Dog Food for Adult Dogs High Protein, Real Chicken, 44 lb Bag. The product is priced at: $11.67. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_9",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_9",
+          "text": "Please consider the following product category: Fresh Fruit. Suppose you are in a grocery store, and you see the following product in that category: Fresh Raspberries, 12 oz Container. The product is priced at: $0.95. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_10",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_10",
+          "text": "Please consider the following product category: Lunchmeat - Sliced - Refrigerated. Suppose you are in a grocery store, and you see the following product in that category: Oscar Mayer Chopped Ham & Water product Deli Lunch Meat, 16 Oz Package. The product is priced at: $0.87. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_11",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_11",
+          "text": "Please consider the following product category: Refrigerated Entrees. Suppose you are in a grocery store, and you see the following product in that category: John Soules Foods Chicken Breast Fajita Strips, Refrigerated, 16oz, 18g Protein per 3oz Serving Size. The product is priced at: $7.18. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_12",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_12",
+          "text": "Please consider the following product category: Beer. Suppose you are in a grocery store, and you see the following product in that category: Stella Artois Lager, 12 Pack, 11.2 fl oz Glass Bottles, 5% ABV, Domestic Beer. The product is priced at: $15.73. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_13",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_13",
+          "text": "Please consider the following product category: Cereal - Ready to Eat. Suppose you are in a grocery store, and you see the following product in that category: Cinnamon Toast Crunch Breakfast Cereal, Crispy Cinnamon Cereal, Family Size, 18.8 oz. The product is priced at: $9.86. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_14",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_14",
+          "text": "Please consider the following product category: Cleaning Supplies. Suppose you are in a grocery store, and you see the following product in that category: ARM & HAMMER Pure Baking Soda, For Baking, Cleaning & Deodorizing, 1 lb Box. The product is priced at: $1.85. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_15",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_15",
+          "text": "Please consider the following product category: Frozen Novelties. Suppose you are in a grocery store, and you see the following product in that category: Pop-Ice Assorted Fruit Freezer Ice Pops, Gluten-Free Snack, 1.5 oz, 80 Count Fruit Pops. The product is priced at: $7.40. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_16",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_16",
+          "text": "Please consider the following product category: Soft Drinks - Carbonated. Suppose you are in a grocery store, and you see the following product in that category: Coca-Cola Soda Pop, 12 fl oz, 12 Pack Cans. The product is priced at: $11.56. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_17",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_17",
+          "text": "Please consider the following product category: Toilet Tissue. Suppose you are in a grocery store, and you see the following product in that category: Angel Soft Toilet Paper, 9 Mega Rolls, Soft and Strong Toilet Tissue. The product is priced at: $0.00. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_18",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_18",
+          "text": "Please consider the following product category: Baby Milk and Milk Flavoring. Suppose you are in a grocery store, and you see the following product in that category: Horizon Organic Shelf-Stable Whole Milk Boxes, 8 oz., 12 Pack. The product is priced at: $19.57. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_19",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_19",
+          "text": "Please consider the following product category: Ground and Whole Bean Coffee. Suppose you are in a grocery store, and you see the following product in that category: Folgers Classic Roast Ground Coffee, Medium Roast, 40.3-Ounce Canister. The product is priced at: $15.89. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_20",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_20",
+          "text": "Please consider the following product category: Frozen Foods. Suppose you are in a grocery store, and you see the following product in that category: Great Value All Natural Chicken Wing Sections, 4 lb (Frozen). The product is priced at: $5.19. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_21",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_21",
+          "text": "Please consider the following product category: Yogurt - Refrigerated. Suppose you are in a grocery store, and you see the following product in that category: Chobani Non-Fat Greek Yogurt, Vanilla Blended 32 oz, Plastic. The product is priced at: $0.00. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_22",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_22",
+          "text": "Please consider the following product category: Dairy - Milk - Refrigerated. Suppose you are in a grocery store, and you see the following product in that category: Great Value Milk Whole Vitamin D Gallon. The product is priced at: $5.49. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_23",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_23",
+          "text": "Please consider the following product category: Soft Drinks - Low Calorie. Suppose you are in a grocery store, and you see the following product in that category: Coca-Cola Zero Sugar Soda Pop, 16.9 fl oz, 6 Pack Cans. The product is priced at: $9.32. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_24",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_24",
+          "text": "Please consider the following product category: Paper Towels. Suppose you are in a grocery store, and you see the following product in that category: Bounty Select-a-Size Paper Towels, 12 Double Rolls, White. The product is priced at: $8.87. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_25",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_25",
+          "text": "Please consider the following product category: Candy - Non-Chocolate. Suppose you are in a grocery store, and you see the following product in that category: HARIBO Goldbears Original Gummy Bears, 28.8oz Stand Up Bag. The product is priced at: $12.96. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_26",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_26",
+          "text": "Please consider the following product category: Bakery - Fresh Cakes. Suppose you are in a grocery store, and you see the following product in that category: Little Debbie Zebra Cakes, 13 oz. The product is priced at: $5.36. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_27",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_27",
+          "text": "Please consider the following product category: Fruit Drinks. Suppose you are in a grocery store, and you see the following product in that category: Kool Aid Jammers Variety Pack with Tropical Punch, Grape & Cherry Kids Drink 0% Juice Box Pouches, 30 Ct Box, 6 fl oz Pouches. The product is priced at: $8.72. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_28",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_28",
+          "text": "Please consider the following product category: Snacks - Tortilla Chips. Suppose you are in a grocery store, and you see the following product in that category: Doritos Nacho Cheese Tortilla Snack Chips, Party Size, 14.5 oz Bag. The product is priced at: $11.88. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_29",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_29",
+          "text": "Please consider the following product category: Refrigerated Bacon. Suppose you are in a grocery store, and you see the following product in that category: Oscar Mayer Fully Cooked Original Bacon, 2.52 oz Box. The product is priced at: $4.27. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_30",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_30",
+          "text": "Please consider the following product category: Soup. Suppose you are in a grocery store, and you see the following product in that category: Maruchan Ramen Noodle Chicken Flavor Soup, 3 Oz, 12 Count Shelf Stable Package. The product is priced at: $17.95. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_31",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_31",
+          "text": "Please consider the following product category: Light Beer (Low Calorie/Alcohol). Suppose you are in a grocery store, and you see the following product in that category: Bud Light Beer, 24 Pack, 12 fl oz Aluminum Cans, 4.2% ABV, Domestic Lager. The product is priced at: $16.78. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_32",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_32",
+          "text": "Please consider the following product category: Candy - Chocolate. Suppose you are in a grocery store, and you see the following product in that category: Hershey's Milk Chocolate Candy, Bars 1.55 oz, 6 Count. The product is priced at: $11.66. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_33",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_33",
+          "text": "Please consider the following product category: Batteries. Suppose you are in a grocery store, and you see the following product in that category: Duracell Coppertop AA Battery, Long Lasting Double A Batteries, 16 Pack. The product is priced at: $25.55. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_34",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_34",
+          "text": "Please consider the following product category: Fresh Eggs. Suppose you are in a grocery store, and you see the following product in that category: Eggland's Best Classic Extra Large White Eggs, 12 count. The product is priced at: $3.82. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_35",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_35",
+          "text": "Please consider the following product category: Fruit Juice. Suppose you are in a grocery store, and you see the following product in that category: Capri Sun Variety Pack with Fruit Punch, Strawberry Kiwi & Pacific Cooler Juice Box Pouches, 30 ct Box, 6 fl oz Pouches. The product is priced at: $11.32. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_36",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_36",
+          "text": "Please consider the following product category: Cold Remedies - Adult. Suppose you are in a grocery store, and you see the following product in that category: Equate Value Size Honey Lemon Cough Drops with Menthol, 160 Count. The product is priced at: $7.49. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_37",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_37",
+          "text": "Please consider the following product category: Cookies. Suppose you are in a grocery store, and you see the following product in that category: Little Debbie Oatmeal Creme Pies, 12 ct, 16.2 oz. The product is priced at: $3.75. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_38",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_38",
+          "text": "Please consider the following product category: Frankfurters - Refrigerated. Suppose you are in a grocery store, and you see the following product in that category: Oscar Mayer Classic Uncured Beef Franks Hot Dogs, 10 ct Pack. The product is priced at: $5.52. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_39",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_39",
+          "text": "Please consider the following product category: Ice Cream. Suppose you are in a grocery store, and you see the following product in that category: Haagen Dazs Coffee Ice Cream, Gluten Free, Kosher, 14.0 oz. The product is priced at: $3.34. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        },
+        {
+          "id": "QID9_40",
+          "block": "Product Preferences - Pricing",
+          "column": "QID9_40",
+          "text": "Please consider the following product category: Detergents - Heavy Duty - Liquid. Suppose you are in a grocery store, and you see the following product in that category: Purex Liquid Laundry Detergent Plus OXI, Stain Defense Technology, 128 Fluid Ounces, 85 Wash Loads. The product is priced at: $5.98. Would you or would you not purchase this product?",
+          "options": [
+            "Yes, I would purchase the product",
+            "No, I would not purchase the product"
+          ]
+        }
+      ],
+      "ultimatum_game": [
+        {
+          "id": "QID224",
+          "block": "Economic preferences",
+          "column": "QID224",
+          "text": "Suppose you were given $5 and had to offer to another (anonymous) person a way to split the money. You would propose how much of this money to keep for yourself and how much to send them. Then, the other person would have to decide whether or not to accept your offer. If they accept your offer, you would each receive the amount specified in your offer. If they reject your offer, you would both receive nothing. In this scenario, how much would propose to keep for yourself and how much would you propose to send to the other person?",
+          "options": [
+            "$0 for myself, $5 to the other person.",
+            "$1 for myself, $4 to the other person.",
+            "$2 for myself, $3 to the other person.",
+            "$3 for myself, $2 to the other person.",
+            "$4 for myself, $1 to the other person.",
+            "$5 for myself, $0 to the other person."
+          ]
+        },
+        {
+          "id": "QID225",
+          "block": "Economic preferences",
+          "column": "QID225",
+          "text": "Suppose now that you are playing this game as the other person, i.e., the receiver. For each offer made by the sender, would you accept or reject the offer? If the person offers to keep $0 for themselves and send me $5:",
+          "options": [
+            "I would accept the offer: $0 for other, $5 for me",
+            "I would reject the offer: $0 for both"
+          ]
+        },
+        {
+          "id": "QID226",
+          "block": "Economic preferences",
+          "column": "QID226",
+          "text": "If the person offers to keep $1 for themselves and send me $4:",
+          "options": [
+            "I would accept the offer: $1 for other, $4 for me",
+            "I would reject the offer: $0 for both"
+          ]
+        },
+        {
+          "id": "QID227",
+          "block": "Economic preferences",
+          "column": "QID227",
+          "text": "If the person offers to keep $2 for themselves and send me $3:",
+          "options": [
+            "I would accept the offer: $2 for other, $3 for me",
+            "I would reject the offer: $0 for both"
+          ]
+        },
+        {
+          "id": "QID228",
+          "block": "Economic preferences",
+          "column": "QID228",
+          "text": "If the person offers to keep $3 for themselves and send me $2:",
+          "options": [
+            "I would accept the offer: $3 for other, $2 for me",
+            "I would reject the offer: $0 for both"
+          ]
+        },
+        {
+          "id": "QID229",
+          "block": "Economic preferences",
+          "column": "QID229",
+          "text": "If the person offers to keep $4 for themselves and send me $1:",
+          "options": [
+            "I would accept the offer: $4 for other, $1 for me",
+            "I would reject the offer: $0 for both"
+          ]
+        },
+        {
+          "id": "QID230",
+          "block": "Economic preferences",
+          "column": "QID230",
+          "text": "If the person offers to keep $5 for themselves and send me $0:",
+          "options": [
+            "I would accept the offer: $5 for other, $0 for me",
+            "I would reject the offer: $0 for both"
+          ]
+        }
+      ]
+    },
+    "development": {
+      "mental_accounting": [
+        {
+          "id": "QID149",
+          "block": "Economic preferences",
+          "column": "QID149",
+          "text": "Person A was given tickets to lotteries involving the World Series. They won $50 in one lottery and $25 in the other. Person B was given a ticket to a single, larger World Series lottery. They won $75. Who was happier?",
+          "options": [
+            "Person A",
+            "Person B"
+          ]
+        },
+        {
+          "id": "QID150",
+          "block": "Economic preferences",
+          "column": "QID150",
+          "text": "Person A received a letter from the IRS saying that they made a minor arithmetical mistake on their tax return and owed $100. They received a similar letter the same day from their state income tax authority saying they owed $50. There were no other repercussions from either mistake. Person B received a letter from the IRS saying that they made a minor arithmetical mistake on their tax return and owed $150. There were no other repercussions from either mistake. Who was more upset?",
+          "options": [
+            "Person A",
+            "Person B"
+          ]
+        },
+        {
+          "id": "QID151",
+          "block": "Economic preferences",
+          "column": "QID151",
+          "text": "Person A bought their first New York State lottery ticket and won $100. Also, in a freak accident, they damaged the rug in their apartment and had to pay the landlord $80. Person B bought their first New York State lottery ticket and won $20. Who was happier?",
+          "options": [
+            "Person A",
+            "Person B"
+          ]
+        },
+        {
+          "id": "QID152",
+          "block": "Economic preferences",
+          "column": "QID152",
+          "text": "Person A's car was damaged in a parking lot. They had to spend $200 to repair the damage. The same day the car was damaged, they won $25 in the office football pool. Person B's car was damaged in a parking lot. They had to spend $175 to repair the damage. Who was more upset?",
+          "options": [
+            "Person A",
+            "Person B"
+          ]
+        }
+      ]
+    }
+  },
+  "cells": [
+    {
+      "age": "18-29",
+      "region": "Northeast",
+      "primary": true,
+      "counts": {
+        "reference": 30,
+        "calibration": 10,
+        "evaluation": 14
+      },
+      "donor_ess": 30.0,
+      "predictive_support": true,
+      "scoreable_if_complete": false
+    },
+    {
+      "age": "18-29",
+      "region": "Midwest",
+      "primary": true,
+      "counts": {
+        "reference": 47,
+        "calibration": 11,
+        "evaluation": 20
+      },
+      "donor_ess": 47.0,
+      "predictive_support": true,
+      "scoreable_if_complete": true
+    },
+    {
+      "age": "18-29",
+      "region": "South",
+      "primary": true,
+      "counts": {
+        "reference": 70,
+        "calibration": 41,
+        "evaluation": 46
+      },
+      "donor_ess": 64.0,
+      "predictive_support": true,
+      "scoreable_if_complete": true
+    },
+    {
+      "age": "18-29",
+      "region": "West",
+      "primary": true,
+      "counts": {
+        "reference": 49,
+        "calibration": 31,
+        "evaluation": 18
+      },
+      "donor_ess": 49.0,
+      "predictive_support": true,
+      "scoreable_if_complete": false
+    },
+    {
+      "age": "18-29",
+      "region": "Pacific",
+      "primary": true,
+      "counts": {
+        "reference": 0,
+        "calibration": 0,
+        "evaluation": 1
+      },
+      "donor_ess": 0.0,
+      "predictive_support": false,
+      "scoreable_if_complete": false
+    },
+    {
+      "age": "30-49",
+      "region": "Northeast",
+      "primary": true,
+      "counts": {
+        "reference": 58,
+        "calibration": 34,
+        "evaluation": 29
+      },
+      "donor_ess": 58.0,
+      "predictive_support": true,
+      "scoreable_if_complete": true
+    },
+    {
+      "age": "30-49",
+      "region": "Midwest",
+      "primary": true,
+      "counts": {
+        "reference": 59,
+        "calibration": 38,
+        "evaluation": 36
+      },
+      "donor_ess": 59.0,
+      "predictive_support": true,
+      "scoreable_if_complete": true
+    },
+    {
+      "age": "30-49",
+      "region": "South",
+      "primary": true,
+      "counts": {
+        "reference": 143,
+        "calibration": 67,
+        "evaluation": 80
+      },
+      "donor_ess": 64.0,
+      "predictive_support": true,
+      "scoreable_if_complete": true
+    },
+    {
+      "age": "30-49",
+      "region": "West",
+      "primary": true,
+      "counts": {
+        "reference": 95,
+        "calibration": 41,
+        "evaluation": 43
+      },
+      "donor_ess": 64.0,
+      "predictive_support": true,
+      "scoreable_if_complete": true
+    },
+    {
+      "age": "30-49",
+      "region": "Pacific",
+      "primary": true,
+      "counts": {
+        "reference": 4,
+        "calibration": 6,
+        "evaluation": 2
+      },
+      "donor_ess": 4.0,
+      "predictive_support": false,
+      "scoreable_if_complete": false
+    },
+    {
+      "age": "50-64",
+      "region": "Northeast",
+      "primary": true,
+      "counts": {
+        "reference": 58,
+        "calibration": 25,
+        "evaluation": 25
+      },
+      "donor_ess": 58.0,
+      "predictive_support": true,
+      "scoreable_if_complete": true
+    },
+    {
+      "age": "50-64",
+      "region": "Midwest",
+      "primary": true,
+      "counts": {
+        "reference": 50,
+        "calibration": 28,
+        "evaluation": 33
+      },
+      "donor_ess": 50.0,
+      "predictive_support": true,
+      "scoreable_if_complete": true
+    },
+    {
+      "age": "50-64",
+      "region": "South",
+      "primary": true,
+      "counts": {
+        "reference": 143,
+        "calibration": 73,
+        "evaluation": 60
+      },
+      "donor_ess": 64.0,
+      "predictive_support": true,
+      "scoreable_if_complete": true
+    },
+    {
+      "age": "50-64",
+      "region": "West",
+      "primary": true,
+      "counts": {
+        "reference": 88,
+        "calibration": 45,
+        "evaluation": 28
+      },
+      "donor_ess": 64.0,
+      "predictive_support": true,
+      "scoreable_if_complete": true
+    },
+    {
+      "age": "50-64",
+      "region": "Pacific",
+      "primary": true,
+      "counts": {
+        "reference": 1,
+        "calibration": 1,
+        "evaluation": 0
+      },
+      "donor_ess": 1.0,
+      "predictive_support": false,
+      "scoreable_if_complete": false
+    },
+    {
+      "age": "65+",
+      "region": "Northeast",
+      "primary": true,
+      "counts": {
+        "reference": 26,
+        "calibration": 19,
+        "evaluation": 14
+      },
+      "donor_ess": 26.0,
+      "predictive_support": true,
+      "scoreable_if_complete": false
+    },
+    {
+      "age": "65+",
+      "region": "Midwest",
+      "primary": true,
+      "counts": {
+        "reference": 21,
+        "calibration": 11,
+        "evaluation": 18
+      },
+      "donor_ess": 21.0,
+      "predictive_support": false,
+      "scoreable_if_complete": false
+    },
+    {
+      "age": "65+",
+      "region": "South",
+      "primary": true,
+      "counts": {
+        "reference": 60,
+        "calibration": 25,
+        "evaluation": 26
+      },
+      "donor_ess": 60.0,
+      "predictive_support": true,
+      "scoreable_if_complete": true
+    },
+    {
+      "age": "65+",
+      "region": "West",
+      "primary": true,
+      "counts": {
+        "reference": 27,
+        "calibration": 8,
+        "evaluation": 21
+      },
+      "donor_ess": 27.0,
+      "predictive_support": true,
+      "scoreable_if_complete": true
+    },
+    {
+      "age": "65+",
+      "region": "Pacific",
+      "primary": true,
+      "counts": {
+        "reference": 0,
+        "calibration": 0,
+        "evaluation": 1
+      },
+      "donor_ess": 0.0,
+      "predictive_support": false,
+      "scoreable_if_complete": false
+    },
+    {
+      "age": "18-29",
+      "region": null,
+      "primary": false,
+      "counts": {
+        "reference": 196,
+        "calibration": 93,
+        "evaluation": 99
+      },
+      "donor_ess": 64.0,
+      "predictive_support": true,
+      "scoreable_if_complete": true
+    },
+    {
+      "age": "30-49",
+      "region": null,
+      "primary": false,
+      "counts": {
+        "reference": 359,
+        "calibration": 186,
+        "evaluation": 190
+      },
+      "donor_ess": 64.0,
+      "predictive_support": true,
+      "scoreable_if_complete": true
+    },
+    {
+      "age": "50-64",
+      "region": null,
+      "primary": false,
+      "counts": {
+        "reference": 340,
+        "calibration": 172,
+        "evaluation": 146
+      },
+      "donor_ess": 64.0,
+      "predictive_support": true,
+      "scoreable_if_complete": true
+    },
+    {
+      "age": "65+",
+      "region": null,
+      "primary": false,
+      "counts": {
+        "reference": 134,
+        "calibration": 63,
+        "evaluation": 80
+      },
+      "donor_ess": 64.0,
+      "predictive_support": true,
+      "scoreable_if_complete": true
+    },
+    {
+      "age": null,
+      "region": "Northeast",
+      "primary": false,
+      "counts": {
+        "reference": 172,
+        "calibration": 88,
+        "evaluation": 82
+      },
+      "donor_ess": 64.0,
+      "predictive_support": true,
+      "scoreable_if_complete": true
+    },
+    {
+      "age": null,
+      "region": "Midwest",
+      "primary": false,
+      "counts": {
+        "reference": 177,
+        "calibration": 88,
+        "evaluation": 107
+      },
+      "donor_ess": 64.0,
+      "predictive_support": true,
+      "scoreable_if_complete": true
+    },
+    {
+      "age": null,
+      "region": "South",
+      "primary": false,
+      "counts": {
+        "reference": 416,
+        "calibration": 206,
+        "evaluation": 212
+      },
+      "donor_ess": 64.0,
+      "predictive_support": true,
+      "scoreable_if_complete": true
+    },
+    {
+      "age": null,
+      "region": "West",
+      "primary": false,
+      "counts": {
+        "reference": 259,
+        "calibration": 125,
+        "evaluation": 110
+      },
+      "donor_ess": 64.0,
+      "predictive_support": true,
+      "scoreable_if_complete": true
+    },
+    {
+      "age": null,
+      "region": "Pacific",
+      "primary": false,
+      "counts": {
+        "reference": 5,
+        "calibration": 7,
+        "evaluation": 4
+      },
+      "donor_ess": 5.0,
+      "predictive_support": false,
+      "scoreable_if_complete": false
+    }
+  ]
+}
