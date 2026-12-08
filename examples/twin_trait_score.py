@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from twin_trait_forecast import distribution, empirical
+from twin_trait_freeze import verify_freeze
 from twin_trait_metrics import clustered_report, direction, paired_point_estimates
 from twin_trait_preflight import AGES, REGIONS, ESS_FLOOR
 
@@ -125,16 +126,12 @@ def main():
     parser.add_argument("private_ids", type=Path)
     parser.add_argument("data", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--allowed-signers", type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists():
         parser.error("Output exists. The official result must never be overwritten.")
-    freeze = json.loads(args.freeze.read_text(encoding="utf-8"))
-    if not freeze.get("signed_tag"):
-        parser.error("A final signed freeze is required.")
-    raw = args.manifest.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != freeze["manifest_sha256"]:
-        raise ValueError("Preflight manifest hash mismatch.")
-    manifest = json.loads(raw)
+    freeze = verify_freeze(args.freeze, args.manifest, args.allowed_signers)
+    manifest = json.loads(args.manifest.read_bytes())
     scores = checkpoint_scores(args.checkpoint, freeze)
     ids = json.loads(args.private_ids.read_text(encoding="utf-8"))
     for role in ("reference", "evaluation"):
