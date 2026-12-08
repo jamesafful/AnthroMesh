@@ -4,11 +4,14 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+from time import monotonic
 
 from twin_trait_offline import OfflineVLLM
 from twin_trait_freeze import file_hash, verify_freeze
 from twin_trait_preflight import AGES, DONOR_CAP, REGIONS, rank
 
+MODEL = "Qwen/Qwen2.5-7B-Instruct"
+REVISION = "a09a35458c702b33eeacc393d103063234e8bc28"
 EVIDENCE_IDS = ("QID32", "QID33", "QID34", "QID148")
 
 
@@ -41,9 +44,9 @@ def load_profiles(data, ids, catalog):
 def jobs(manifest, profiles, stage):
     families = manifest["all_question_families"]
     items = [item for group in families[stage].values() for item in group]
-    if stage == "development":
-        items = items[:3]
     for cell in manifest["cells"]:
+        if stage == "development" and (cell["age"], cell["region"]) != ("30-49", "South"):
+            continue
         if not cell["predictive_support"]:
             continue
         traits = {key: cell[key] for key in ("age", "region") if cell[key] is not None}
@@ -51,8 +54,6 @@ def jobs(manifest, profiles, stage):
                         key=lambda p: rank(p[0]))[:DONOR_CAP]
         if len(donors) != cell["donor_ess"]:
             raise ValueError("Donor bank does not match the preflight count.")
-        if stage == "development":
-            donors = donors[:2]
         for donor_number, (_, _, profile) in enumerate([(None, None, None), *donors]):
             for item in items:
                 key = json.dumps([traits, donor_number, item["id"]], sort_keys=True)
@@ -98,8 +99,8 @@ def main():
     parser.add_argument("folder", type=Path)
     parser.add_argument("manifest", type=Path)
     parser.add_argument("private_ids", type=Path)
-    parser.add_argument("--model")
-    parser.add_argument("--revision")
+    parser.add_argument("--model", default=MODEL)
+    parser.add_argument("--revision", default=REVISION)
     parser.add_argument("--context", type=int, default=4096)
     parser.add_argument("--stage", choices=("development", "evaluation"), default="development")
     parser.add_argument("--checkpoint", type=Path)
@@ -142,7 +143,34 @@ def main():
         if set(frozen["expected_prediction_keys"]) != {key for key, _ in prompts}:
             raise ValueError("Frozen forecast inventory mismatch.")
     engine = OfflineVLLM(args.model, args.revision, args.context)
+    started = monotonic()
     run(engine, prompts, args.checkpoint, identity, 64)
+    if args.stage == "development":
+        import math
+
+        with args.checkpoint.open(encoding="utf-8") as source:
+            next(source)
+            counts = {}
+            for line in source:
+                row = json.loads(line)
+                _, ordinal, item = json.loads(row["key"])
+                p = row["probabilities"]
+                if not p or any(not math.isfinite(v) or v < 0 for v in p) or not math.isclose(sum(p), 1):
+                    raise ValueError("Invalid development probability vector.")
+                counts.setdefault(item, [0, 0])[bool(ordinal)] += 1
+        if len(counts) != 4 or any(n != [1, DONOR_CAP] for n in counts.values()):
+            raise ValueError("Incomplete live development scores.")
+        if len(list(jobs({"cells": [{"age": "30-49", "region": "South",
+                                     "predictive_support": False}],
+                          "all_question_families": manifest["all_question_families"]},
+                         profiles, "development"))) != 0:
+            raise ValueError("Sparse development cell reached the engine.")
+        seconds = monotonic() - started
+        print(json.dumps({"model": args.model, "revision": args.revision,
+                          "items": counts, "engine_seconds": seconds,
+                          "new_option_tokens": engine.scored_tokens,
+                          "output_tokens_per_second": engine.scored_tokens / seconds,
+                          "sparse_cell_skipped": True}))
 
 
 if __name__ == "__main__":

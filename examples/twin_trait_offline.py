@@ -53,6 +53,7 @@ class OfflineVLLM:
         from vllm import LLM
 
         self.max_context = max_context
+        self.scored_tokens = 0
         self.engine = LLM(model=model, revision=revision, tokenizer_revision=revision,
                           enable_prefix_caching=True, max_model_len=max_context)
         self.tokenizer = self.engine.get_tokenizer()
@@ -68,5 +69,6 @@ class OfflineVLLM:
                                  top_k=0, seed=20261208, logprob_token_ids=ids)
                   for _, ids in prepared]
         outputs = self.engine.generate(prompts, params, use_tqdm=False)
+        self.scored_tokens += sum(len(result.outputs[0].token_ids) for result in outputs)
         return [normalize(result.outputs[0].logprobs[0], ids)
                 for result, (_, ids) in zip(outputs, prepared, strict=True)]

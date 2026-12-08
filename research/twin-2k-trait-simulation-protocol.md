@@ -88,3 +88,15 @@ options using their next-token log probabilities. Fixture checks used
 four catalog development questions and a mock tokenizer. A live check
 must verify the real tokenizer, engine/API compatibility, checkpoint
 hashes and elapsed time on a GPU before registration or test scoring.
+
+### Selected zero-API-cost backend
+
+The live-development candidate is Qwen/Qwen2.5-7B-Instruct, model and
+tokenizer revision a09a35458c702b33eeacc393d103063234e8bc28, loaded by
+offline vLLM with prefix caching enabled and a 4,096-token context.
+Generate one token at unit temperature, with no top-k or nucleus
+restriction, and request each verified option token's log probability.
+The four-item development command scores one supported cell using all
+40 selected donors plus the traits-only arm and verifies the sparse
+path. This is a candidate configuration. Runtime image, accelerator,
+throughput, and weight checksums must be verified before signing it.
