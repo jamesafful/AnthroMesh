@@ -104,6 +104,8 @@ def main():
     parser.add_argument("--context", type=int, default=4096)
     parser.add_argument("--stage", choices=("development", "evaluation"), default="development")
     parser.add_argument("--checkpoint", type=Path)
+    parser.add_argument("--llama-port", type=int)
+    parser.add_argument("--gguf-sha256")
     parser.add_argument("--count-only", action="store_true")
     parser.add_argument("--freeze", type=Path)
     parser.add_argument("--allowed-signers", type=Path)
@@ -136,13 +138,23 @@ def main():
                 "runner_sha256": hashlib.sha256(Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
                 "offline_sha256": hashlib.sha256(Path(__file__).with_name(
                     "twin_trait_offline.py").read_bytes().replace(b"\r\n", b"\n")).hexdigest()}
+    if args.llama_port:
+        if args.stage != "development" or not args.gguf_sha256:
+            parser.error("CPU fallback requires a development run and weight hashes.")
+        identity["backend"] = "llama.cpp"
+        identity["gguf_sha256"] = args.gguf_sha256
+        identity["llama_adapter_sha256"] = file_hash(Path(__file__).with_name("twin_trait_llama.py"))
     if frozen:
         if identity != frozen["checkpoint_identity"]:
             raise ValueError("Model or run configuration differs from the signed freeze.")
         prompts = list(prompts)
         if set(frozen["expected_prediction_keys"]) != {key for key, _ in prompts}:
             raise ValueError("Frozen forecast inventory mismatch.")
-    engine = OfflineVLLM(args.model, args.revision, args.context)
+    if args.llama_port:
+        from twin_trait_llama import LocalLlama
+        engine = LocalLlama(args.llama_port, args.context)
+    else:
+        engine = OfflineVLLM(args.model, args.revision, args.context)
     started = monotonic()
     run(engine, prompts, args.checkpoint, identity, 64)
     if args.stage == "development":
