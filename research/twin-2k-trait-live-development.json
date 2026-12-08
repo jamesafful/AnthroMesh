@@ -1,0 +1,56 @@
+{
+  "status": "live development probability smoke only",
+  "model": "Qwen2.5-0.5B-Instruct Q4_K_M",
+  "runtime": "llama.cpp b12669",
+  "max_context": 4096,
+  "equal_bias_max_delta": 0.0,
+  "seconds": 62.31,
+  "outcomes_scored": false,
+  "development": [
+    {
+      "item": "QID149",
+      "arms": {
+        "traits_only": {
+          "tokens": 109,
+          "option_count": 2,
+          "probability_mass": 1.0
+        },
+        "matched_profile": {
+          "tokens": 479,
+          "option_count": 2,
+          "probability_mass": 1.0
+        }
+      }
+    },
+    {
+      "item": "QID150",
+      "arms": {
+        "traits_only": {
+          "tokens": 158,
+          "option_count": 2,
+          "probability_mass": 1.0
+        },
+        "matched_profile": {
+          "tokens": 528,
+          "option_count": 2,
+          "probability_mass": 1.0
+        }
+      }
+    },
+    {
+      "item": "QID151",
+      "arms": {
+        "traits_only": {
+          "tokens": 115,
+          "option_count": 2,
+          "probability_mass": 1.0
+        },
+        "matched_profile": {
+          "tokens": 485,
+          "option_count": 2,
+          "probability_mass": 1.0
+        }
+      }
+    }
+  ]
+}
