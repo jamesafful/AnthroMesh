@@ -105,6 +105,7 @@ def main():
     parser.add_argument("--stage", choices=("development", "evaluation"), default="development")
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--llama-port", type=int)
+    parser.add_argument("--colab-nf4", action="store_true")
     parser.add_argument("--gguf-sha256")
     parser.add_argument("--count-only", action="store_true")
     parser.add_argument("--freeze", type=Path)
@@ -144,6 +145,12 @@ def main():
         identity["backend"] = "llama.cpp"
         identity["gguf_sha256"] = args.gguf_sha256
         identity["llama_adapter_sha256"] = file_hash(Path(__file__).with_name("twin_trait_llama.py"))
+    if args.colab_nf4:
+        from twin_trait_colab import BATCH_SIZE, DATASET_REVISION, VERSIONS
+        if args.llama_port:
+            parser.error("Select one inference backend.")
+        identity.update(backend="transformers-nf4", versions=VERSIONS, device="Tesla T4",
+                        dataset_revision=DATASET_REVISION, batch_size=BATCH_SIZE)
     if frozen:
         if identity != frozen["checkpoint_identity"]:
             raise ValueError("Model or run configuration differs from the signed freeze.")
@@ -153,10 +160,13 @@ def main():
     if args.llama_port:
         from twin_trait_llama import LocalLlama
         engine = LocalLlama(args.llama_port, args.context)
+    elif args.colab_nf4:
+        from twin_trait_colab import ColabNF4
+        engine = ColabNF4(args.model, args.revision, args.context)
     else:
         engine = OfflineVLLM(args.model, args.revision, args.context)
     started = monotonic()
-    run(engine, prompts, args.checkpoint, identity, 64)
+    run(engine, prompts, args.checkpoint, identity, BATCH_SIZE if args.colab_nf4 else 64)
     if args.stage == "development":
         import math
 
