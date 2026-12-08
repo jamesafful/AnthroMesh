@@ -10,6 +10,7 @@ AGES = ("18-29", "30-49", "50-64", "65+")
 REGIONS = ("Northeast", "Midwest", "South", "West", "Pacific")
 SEED = "anthromesh-trait-person-v1/"
 ESS_FLOOR = 25
+DONOR_CAP = 40
 EVAL_FLOOR = 20
 FAMILIES = {
     "evaluation": {"pricing_device": [f"QID9_{i}" for i in range(1, 41)],
@@ -64,14 +65,14 @@ def audit(folder):
     for a, g in list(itertools.product(ages, regions)) + [(a, None) for a in ages] + [(None, g) for g in regions]:
         counts = {role: sum((a is None or ra == str(a[0])) and (g is None or rg == str(g[0]))
                             for _, ra, rg in rows) for role, rows in splits.items()}
-        ess = effective_size([1] * min(counts["reference"], 64))
+        ess = effective_size([1] * min(counts["reference"], DONOR_CAP))
         cells.append({"age": a[1] if a else None, "region": g[1] if g else None,
                       "primary": bool(a and g), "counts": counts, "donor_ess": ess,
                       "predictive_support": ess >= ESS_FLOOR,
                       "scoreable_if_complete": counts["evaluation"] >= EVAL_FLOOR})
     exact = {role: [row[0] for row in rows] for role, rows in splits.items()}
     return {"stage": "Stage 1 demographics only", "status": "preflight; backend unselected",
-            "participant_seed": SEED, "ess_floor": ESS_FLOOR, "evaluation_count_floor": EVAL_FLOOR,
+            "participant_seed": SEED, "ess_floor": ESS_FLOOR, "donor_cap": DONOR_CAP, "evaluation_count_floor": EVAL_FLOOR,
             "split_counts": {role: len(ids) for role, ids in exact.items()},
             "split_sha256": {role: hashlib.sha256("\n".join(ids).encode()).hexdigest()
                              for role, ids in exact.items()},

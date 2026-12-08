@@ -2,7 +2,7 @@
 import json
 import math
 
-from twin_trait_preflight import ESS_FLOOR, effective_size, rank
+from twin_trait_preflight import DONOR_CAP, ESS_FLOOR, effective_size, rank
 
 
 def select(rows, traits):
@@ -38,7 +38,7 @@ def forecast(traits, item, profiles, reference_answers, predict):
     """Reference targets live in a separate collection from visible profiles."""
     if not traits or traits.keys() - {"age", "region"}:
         return {"status": "UNSUPPORTED_TRAIT"}
-    donors = select(profiles, traits)[:64]
+    donors = select(profiles, traits)[:DONOR_CAP]
     weights = [donor["weight"] for donor in donors]
     if any(not math.isfinite(w) or w <= 0 for w in weights):
         raise ValueError("Donor weights must be finite and positive")

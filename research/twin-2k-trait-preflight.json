@@ -3,6 +3,7 @@
   "status": "preflight; backend unselected",
   "participant_seed": "anthromesh-trait-person-v1/",
   "ess_floor": 25,
+  "donor_cap": 40,
   "evaluation_count_floor": 20,
   "split_counts": {
     "reference": 1029,
@@ -565,7 +566,7 @@
         "calibration": 11,
         "evaluation": 20
       },
-      "donor_ess": 47.0,
+      "donor_ess": 40.0,
       "predictive_support": true,
       "scoreable_if_complete": true
     },
@@ -578,7 +579,7 @@
         "calibration": 41,
         "evaluation": 46
       },
-      "donor_ess": 64.0,
+      "donor_ess": 40.0,
       "predictive_support": true,
       "scoreable_if_complete": true
     },
@@ -591,7 +592,7 @@
         "calibration": 31,
         "evaluation": 18
       },
-      "donor_ess": 49.0,
+      "donor_ess": 40.0,
       "predictive_support": true,
       "scoreable_if_complete": false
     },
@@ -617,7 +618,7 @@
         "calibration": 34,
         "evaluation": 29
       },
-      "donor_ess": 58.0,
+      "donor_ess": 40.0,
       "predictive_support": true,
       "scoreable_if_complete": true
     },
@@ -630,7 +631,7 @@
         "calibration": 38,
         "evaluation": 36
       },
-      "donor_ess": 59.0,
+      "donor_ess": 40.0,
       "predictive_support": true,
       "scoreable_if_complete": true
     },
@@ -643,7 +644,7 @@
         "calibration": 67,
         "evaluation": 80
       },
-      "donor_ess": 64.0,
+      "donor_ess": 40.0,
       "predictive_support": true,
       "scoreable_if_complete": true
     },
@@ -656,7 +657,7 @@
         "calibration": 41,
         "evaluation": 43
       },
-      "donor_ess": 64.0,
+      "donor_ess": 40.0,
       "predictive_support": true,
       "scoreable_if_complete": true
     },
@@ -682,7 +683,7 @@
         "calibration": 25,
         "evaluation": 25
       },
-      "donor_ess": 58.0,
+      "donor_ess": 40.0,
       "predictive_support": true,
       "scoreable_if_complete": true
     },
@@ -695,7 +696,7 @@
         "calibration": 28,
         "evaluation": 33
       },
-      "donor_ess": 50.0,
+      "donor_ess": 40.0,
       "predictive_support": true,
       "scoreable_if_complete": true
     },
@@ -708,7 +709,7 @@
         "calibration": 73,
         "evaluation": 60
       },
-      "donor_ess": 64.0,
+      "donor_ess": 40.0,
       "predictive_support": true,
       "scoreable_if_complete": true
     },
@@ -721,7 +722,7 @@
         "calibration": 45,
         "evaluation": 28
       },
-      "donor_ess": 64.0,
+      "donor_ess": 40.0,
       "predictive_support": true,
       "scoreable_if_complete": true
     },
@@ -773,7 +774,7 @@
         "calibration": 25,
         "evaluation": 26
       },
-      "donor_ess": 60.0,
+      "donor_ess": 40.0,
       "predictive_support": true,
       "scoreable_if_complete": true
     },
@@ -812,7 +813,7 @@
         "calibration": 93,
         "evaluation": 99
       },
-      "donor_ess": 64.0,
+      "donor_ess": 40.0,
       "predictive_support": true,
       "scoreable_if_complete": true
     },
@@ -825,7 +826,7 @@
         "calibration": 186,
         "evaluation": 190
       },
-      "donor_ess": 64.0,
+      "donor_ess": 40.0,
       "predictive_support": true,
       "scoreable_if_complete": true
     },
@@ -838,7 +839,7 @@
         "calibration": 172,
         "evaluation": 146
       },
-      "donor_ess": 64.0,
+      "donor_ess": 40.0,
       "predictive_support": true,
       "scoreable_if_complete": true
     },
@@ -851,7 +852,7 @@
         "calibration": 63,
         "evaluation": 80
       },
-      "donor_ess": 64.0,
+      "donor_ess": 40.0,
       "predictive_support": true,
       "scoreable_if_complete": true
     },
@@ -864,7 +865,7 @@
         "calibration": 88,
         "evaluation": 82
       },
-      "donor_ess": 64.0,
+      "donor_ess": 40.0,
       "predictive_support": true,
       "scoreable_if_complete": true
     },
@@ -877,7 +878,7 @@
         "calibration": 88,
         "evaluation": 107
       },
-      "donor_ess": 64.0,
+      "donor_ess": 40.0,
       "predictive_support": true,
       "scoreable_if_complete": true
     },
@@ -890,7 +891,7 @@
         "calibration": 206,
         "evaluation": 212
       },
-      "donor_ess": 64.0,
+      "donor_ess": 40.0,
       "predictive_support": true,
       "scoreable_if_complete": true
     },
@@ -903,7 +904,7 @@
         "calibration": 125,
         "evaluation": 110
       },
-      "donor_ess": 64.0,
+      "donor_ess": 40.0,
       "predictive_support": true,
       "scoreable_if_complete": true
     },
