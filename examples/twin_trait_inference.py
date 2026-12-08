@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from twin_trait_offline import OfflineVLLM
+from twin_trait_freeze import file_hash, verify_freeze
 from twin_trait_preflight import AGES, DONOR_CAP, REGIONS, rank
 
 EVIDENCE_IDS = ("QID32", "QID33", "QID34", "QID148")
@@ -103,6 +104,8 @@ def main():
     parser.add_argument("--stage", choices=("development", "evaluation"), default="development")
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--count-only", action="store_true")
+    parser.add_argument("--freeze", type=Path)
+    parser.add_argument("--allowed-signers", type=Path)
     args = parser.parse_args()
     raw = args.manifest.read_bytes()
     manifest = json.loads(raw)
@@ -110,8 +113,14 @@ def main():
     split_hash = hashlib.sha256("\n".join(ids).encode()).hexdigest()
     if split_hash != manifest["split_sha256"]["reference"]:
         raise ValueError("Reference split hash mismatch.")
+    frozen = None
     if args.stage == "evaluation" and not args.count_only:
-        parser.error("Official evaluation execution requires the final registered scorer.")
+        if not args.freeze or not args.allowed_signers:
+            parser.error("Evaluation requires a verified signed freeze.")
+        frozen = verify_freeze(args.freeze, args.manifest, args.allowed_signers)
+        for name in ("question_catalog.json", "wave1_3_response_label.csv"):
+            if file_hash(args.folder / name) != frozen["inference_input_sha256"][name]:
+                raise ValueError(f"Frozen inference input changed: {name}")
     catalog = json.loads((args.folder / "question_catalog.json").read_text(encoding="utf-8-sig"))
     profiles = list(load_profiles(args.folder / "wave1_3_response_label.csv", ids, catalog))
     prompts = jobs(manifest, profiles, args.stage)
@@ -123,9 +132,15 @@ def main():
         parser.error("Live development requires --model, --revision and --checkpoint.")
     identity = {"manifest_sha256": hashlib.sha256(raw).hexdigest(), "model": args.model,
                 "revision": args.revision, "context": args.context, "stage": args.stage,
-                "runner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                "runner_sha256": hashlib.sha256(Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
                 "offline_sha256": hashlib.sha256(Path(__file__).with_name(
-                    "twin_trait_offline.py").read_bytes()).hexdigest()}
+                    "twin_trait_offline.py").read_bytes().replace(b"\r\n", b"\n")).hexdigest()}
+    if frozen:
+        if identity != frozen["checkpoint_identity"]:
+            raise ValueError("Model or run configuration differs from the signed freeze.")
+        prompts = list(prompts)
+        if set(frozen["expected_prediction_keys"]) != {key for key, _ in prompts}:
+            raise ValueError("Frozen forecast inventory mismatch.")
     engine = OfflineVLLM(args.model, args.revision, args.context)
     run(engine, prompts, args.checkpoint, identity, 64)
 
