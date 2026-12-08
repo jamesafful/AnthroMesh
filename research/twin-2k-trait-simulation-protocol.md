@@ -26,7 +26,7 @@ Treat age × region as primary and the overlapping margins as secondary. Use the
 
 1. **Population prior.** Reference-panel answer frequencies for the exact target item with a half-count per option. This is deliberately strong because it observes reference answers on the target. It never sees evaluation respondents.
 2. **Traits-only prompt.** Ask the fixed model for a probability vector over the identical question and choices, given only the subgroup traits. Average over the same fixed option orderings as the profile arm.
-3. **Matched respondent profiles.** Select reference respondents by exact measured traits, hash-order them using `anthromesh-trait-donor-v1`, and use up to 64. Obtain a probability vector per profile with the same model, target, options and output contract. Average vectors with equal weights within intersection cells. For marginal cells, weight age or region strata to the reference-panel mix and report effective sample size. Never put any target answer in a model input.
+3. **Matched respondent profiles.** Select reference respondents by exact measured traits, hash-order them using `anthromesh-trait-donor-v1`, and use up to 40. Obtain a probability vector per profile with the same model, target, options and output contract. Average vectors with equal weights within intersection cells. For marginal cells, weight age or region strata to the reference-panel mix and report effective sample size. Never put any target answer in a model input.
 4. **Observed subgroup comparator.** Compute smoothed reference-panel frequencies for the exact item and subgroup. This estimates how direct counting performs when subgroup answers already exist. Report it separately from the forecasting arms.
 
 Freeze model identifier, parameters, prompt hashes, tokenizer limits, option ordering, donor-selection code and parsing before evaluation. Validate finite nonnegative probabilities that sum to one. Count context or parsing failures, and abstain if weighted effective sample size falls below 25 after invalid predictions are excluded.
@@ -53,7 +53,7 @@ can see a target-family response. Compare the two LLM arms directly to
 isolate the contribution of actual respondent profiles.
 
 Uniform donor weights give Kish ESS equal to the number of selected
-donors. Use up to 64 donors per cell and retain at least 25 effective
+donors. Use up to 40 donors per cell and retain at least 25 effective
 donors after weighting and invalid-response removal. The exact split
 IDs are stored outside the repository. Public split hashes and code
 permit reproduction from the source data.
@@ -65,3 +65,26 @@ answers. Five intersections fail reference support and three more lack
 were analyzed. The model identifier, context and token budget remain
 unfrozen because no provider credentials were available. This is a
 preflight artifact rather than a registered protocol.
+
+## Offline execution preflight
+
+Use a deterministic cap of 40 donors and a Kish ESS floor of 25. The
+existing 23 reference-supported cells require 42,582 independent scored
+positions at one option token per position. Submit independent prompts
+as engine batches, ordering items by donor so identical profile prefixes
+can reuse cached KV blocks. Engine batching preserves each prompt's
+single-question context. Cache reuse and throughput depend on device
+memory and request scheduling.
+
+A different design puts multiple questions in the same prompt. Five
+pricing items per block and one seven-item ultimatum block would use
+8,154 prompts. Keep that design out of the protocol until a live
+development comparison measures changes in option probabilities. The
+current adapter implements independent single-item scoring only.
+
+The offline adapter checks exact answer-token IDs at the prompt
+boundary, rejects over-context prompts and normalizes only the valid
+options using their next-token log probabilities. Fixture checks used
+four catalog development questions and a mock tokenizer. A live check
+must verify the real tokenizer, engine/API compatibility, checkpoint
+hashes and elapsed time on a GPU before registration or test scoring.
