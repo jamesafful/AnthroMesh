@@ -100,3 +100,23 @@ The four-item development command scores one supported cell using all
 40 selected donors plus the traits-only arm and verifies the sparse
 path. This is a candidate configuration. Runtime image, accelerator,
 throughput, and weight checksums must be verified before signing it.
+
+## Final backend selection
+
+Stage 1 uses Qwen2.5-7B-Instruct on a single Colab Tesla T4. The model
+and tokenizer revision are a09a35458c702b33eeacc393d103063234e8bc28.
+Transformers 5.24.1, bitsandbytes 0.50.2 and torch 2.14.1+cu130 were
+verified. Use 4-bit NF4 with FP16 compute, batch size eight, 4,096-token
+context and unit-temperature softmax over the exact option-token logits.
+Use the deterministic 40-donor cap and Kish ESS floor of 25.
+
+The 164-prompt development run took 60.29 seconds excluding model load.
+Across 40 donor profiles per item, the largest probability spans were
+0.00869, 0.64782, 0.00170 and 0.73452 for QID149 through QID152.
+Donors changed the top option on QID150 and QID152. All donors selected
+the same top option on QID149 and QID151. These results describe the
+development distributions and provide no held-out accuracy evidence.
+
+This Colab configuration supersedes the proposed FP16 vLLM configuration.
+The evaluation checkpoint is private and contains forecast keys and
+probabilities. Profiles and observed labels are excluded from the checkpoint.
