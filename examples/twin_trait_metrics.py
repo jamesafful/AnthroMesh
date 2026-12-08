@@ -51,3 +51,69 @@ def decision(estimates, paired_lower_bounds, valid, supported):
     gates["coverage"] = valid / supported >= COVERAGE_FLOOR
     return {"gains_bits": gains, "forecast_coverage": valid / supported,
             "gates": gates, "passed": all(gates.values())}
+
+
+def clustered_report(clusters, valid, supported, draws=4000, seed=20261208):
+    """Resample intersections, families and respondent rows with paired arms."""
+    import random
+
+    if not clusters or any(not cluster["items"] or not cluster["respondents"] for cluster in clusters):
+        raise ValueError("Scoring needs nonempty cells and aligned respondent rows.")
+    families = sorted({item["family"] for cluster in clusters for item in cluster["items"]})
+    if len(families) < 2:
+        raise ValueError("Clustered scoring needs at least two question families.")
+    arms = (*BENCHMARKS, "matched_profiles")
+    comparators = ("population", "traits_only")
+
+    def estimates(cell_indices, family_weights, resample=None):
+        totals = dict.fromkeys(arms, 0.)
+        used = 0
+        for index in cell_indices:
+            cell = clusters[index]
+            respondents = cell["respondents"]
+            if resample:
+                respondents = resample.choices(respondents, k=len(respondents))
+            metrics = dict.fromkeys(arms, 0.)
+            counted = 0
+            for item in cell["items"]:
+                weight = family_weights.get(item["family"], 0)
+                if not weight:
+                    continue
+                values = [r[item["id"]] for r in respondents if r.get(item["id"]) is not None]
+                if not values:
+                    continue
+                size = len(item["matched_profiles"])
+                observed = [values.count(choice) / len(values) for choice in range(size)]
+                for arm in arms:
+                    metrics[arm] += weight * jsd(item[arm], observed)
+                counted += weight
+            if counted:
+                for arm in arms:
+                    totals[arm] += metrics[arm] / counted
+                used += 1
+        return {arm: value / used for arm, value in totals.items()} if used else None
+
+    from collections import Counter
+
+    indices = range(len(clusters))
+    point = estimates(indices, dict.fromkeys(families, 1))
+    if point is None or draws < 100:
+        raise ValueError("Need paired observations and at least 100 bootstrap draws.")
+    rng = random.Random(seed)
+    gains = {arm: [] for arm in comparators}
+    for _ in range(draws):
+        sample = estimates(rng.choices(indices, k=len(clusters)),
+                           Counter(rng.choices(families, k=len(families))), rng)
+        if sample is not None:
+            for arm in comparators:
+                gains[arm].append(sample[arm] - sample["matched_profiles"])
+    intervals = {}
+    for arm, values in gains.items():
+        if len(values) < .95 * draws:
+            raise ValueError("Too many bootstrap draws had no paired observations.")
+        values.sort()
+        intervals[arm] = [values[math.floor(t * (len(values) - 1))] for t in (.0125, .9875)]
+    result = decision(point, {arm: bounds[0] for arm, bounds in intervals.items()}, valid, supported)
+    return {**result, "mean_jsd_bits": point, "paired_ci97_5": intervals,
+            "families": len(families), "intersections": len(clusters),
+            "bootstrap_draws": draws}
