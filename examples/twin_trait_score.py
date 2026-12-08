@@ -102,18 +102,22 @@ def assemble(manifest, scores, records):
 def data_rows(path, ids, manifest):
     membership = {pid: role for role in ("reference", "evaluation") for pid in ids[role]}
     records = {"reference": [], "evaluation": []}
-    item_sizes = {i["column"]: len(i["options"])
+    item_options = {i["column"]: {label.strip(): n for n, label in enumerate(i["options"])}
                   for items in manifest["all_question_families"]["evaluation"].values() for i in items}
     with path.open(encoding="utf-8-sig", newline="") as source:
         reader = csv.DictReader(source)
         for row in reader:
             role = membership.get(row["pid"])
-            if role is None or row["QID13"] not in ("1", "2", "3", "4") or row["QID11"] not in ("1", "2", "3", "4", "5"):
+            age = row["QID13"]
+            region = row["QID11"].split(" (", 1)[0]
+            if role is None or age not in AGES or region not in REGIONS:
                 continue
-            parsed = {"age": AGES[int(row["QID13"]) - 1], "region": REGIONS[int(row["QID11"]) - 1]}
-            for col, length in item_sizes.items():
-                raw = row[col]
-                parsed[col] = int(raw) - 1 if raw.isdecimal() and 1 <= int(raw) <= length else None
+            parsed = {"age": age, "region": region}
+            for col, options in item_options.items():
+                label = row[col].strip()
+                if label and label not in options:
+                    raise ValueError(f"Unrecognized catalog answer label in {col}.")
+                parsed[col] = options.get(label)
             records[role].append(parsed)
     return records
 
